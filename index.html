@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veylon — YouTube SEO Growth</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Inter, Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #050008;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(168,85,247,0.35), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(109,40,217,0.28), transparent 40%),
+        #050008;
+      z-index: -2;
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.35;
+      z-index: -1;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: auto;
+    }
+
+    nav {
+      padding: 28px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .logo span {
+      color: #a855f7;
+    }
+
+    .logo small {
+      display: block;
+      color: #8f82a0;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-top: 7px;
+      text-transform: uppercase;
+    }
+
+    .nav-cta {
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 50px;
+      align-items: center;
+      padding: 80px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(168,85,247,0.13);
+      border: 1px solid rgba(168,85,247,0.35);
+      color: #d8b4fe;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 7vw, 88px);
+      line-height: 0.93;
+      letter-spacing: -4px;
+      margin-bottom: 26px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, #fff, #c084fc, #7c3aed);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: #c9bdd6;
+      font-size: 20px;
+      line-height: 1.7;
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 24px;
+      border-radius: 15px;
+      text-decoration: none;
+      color: white;
+      font-weight: 800;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #a855f7, #6d28d9);
+      box-shadow: 0 20px 45px rgba(124,58,237,0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .hero-card {
+      padding: 28px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 35px 100px rgba(0,0,0,0.35);
+      backdrop-filter: blur(16px);
+    }
+
+    .metric {
+      padding: 24px;
+      border-radius: 22px;
+      background: #09000f;
+      border: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 15px;
+    }
+
+    .metric:last-child {
+      margin-bottom: 0;
+    }
+
+    .metric h3 {
+      font-size: 30px;
+      color: #c084fc;
+      margin-bottom: 6px;
+    }
+
+    .metric p {
+      color: #b7a8c8;
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 35px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(34px, 5vw, 56px);
+      letter-spacing: -2px;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: #b7a8c8;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 28px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(168,85,247,0.4);
+      background: rgba(168,85,247,0.08);
+    }
+
+    .card h3 {
+      color: #d8b4fe;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #b7a8c8;
+      font-size: 15.5px;
+      line-height: 1.7;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step {
+      padding: 25px;
+      border-radius: 24px;
+      background: #08000d;
+      border: 1px solid rgba(168,85,247,0.22);
+    }
+
+    .step span {
+      color: #a855f7;
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin: 12px 0 8px;
+      font-size: 20px;
+    }
+
+    .step p {
+      color: #b7a8c8;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .offer {
+      background: linear-gradient(135deg, rgba(168,85,247,0.22), rgba(255,255,255,0.04));
+      border: 1px solid rgba(168,85,247,0.28);
+      border-radius: 34px;
+      padding: 46px;
+      display: grid;
+      grid-template-columns: 1fr 0.75fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .offer h2 {
+      font-size: clamp(34px, 5vw, 58px);
+      letter-spacing: -2px;
+      margin-bottom: 16px;
+    }
+
+    .offer p {
+      color: #d8cdeb;
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 26px;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .list div {
+      padding: 15px 17px;
+      background: rgba(0,0,0,0.24);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 15px;
+      color: #eee;
+    }
+
+    .bottom-cta {
+      margin-top: 40px;
+      padding: 95px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, transparent, rgba(124,58,237,0.1));
+    }
+
+    .bottom-content {
+      max-width: 780px;
+      margin: auto;
+    }
+
+    .bottom-cta h2 {
+      font-size: clamp(36px, 5vw, 62px);
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+
+    .bottom-cta p {
+      color: #b8b8c5;
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 38px;
+    }
+
+    .bottom-button {
+      display: inline-block;
+      padding: 18px 38px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #a855f7, #6d28d9);
+      color: white;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 18px;
+      box-shadow: 0 22px 50px rgba(124,58,237,0.4);
+      transition: 0.25s ease;
+    }
+
+    .bottom-button:hover {
+      transform: translateY(-3px);
+    }
+
+    .contact {
+      margin-top: 28px;
+      color: #8f82a0;
+      font-size: 15px;
+    }
+
+    .contact a {
+      color: #d8b4fe;
+      text-decoration: none;
+    }
+
+    .contact a:hover {
+      color: white;
+    }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .offer {
+        grid-template-columns: 1fr;
+      }
+
+      .grid,
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      nav {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg"></div>
+  <div class="grid-bg"></div>
+
+  <div class="container">
+    <nav>
+      <div class="logo">
+        <span>V</span>eylon
+        <small>SEO • Strategy • Growth</small>
+      </div>
+
+      <a href="#book" class="nav-cta">Book a Call</a>
+    </nav>
+
+    <section class="hero fade">
+      <div>
+        <div class="badge">YouTube SEO • Strategy • Optimization</div>
+
+        <h1>
+          Make your videos easier to <span>find</span> and harder to <span>ignore.</span>
+        </h1>
+
+        <p>
+          Veylon helps creators, coaches, businesses, and personal brands turn
+          YouTube uploads into searchable, clickable, high-performing content
+          through stronger titles, keyword strategy, descriptions, thumbnail
+          direction, and upload positioning.
+        </p>
+
+        <div class="buttons">
+          <a href="#book" class="btn btn-primary">Work With Veylon</a>
+          <a href="#services" class="btn btn-secondary">View Services</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="metric">
+          <h3>SEO Audit</h3>
+          <p>We identify what is holding your videos back from ranking, getting discovered, and earning more clicks.</p>
+        </div>
+
+        <div class="metric">
+          <h3>Upload System</h3>
+          <p>Every upload gets a stronger title, description, keywords, thumbnail angle, and clear positioning.</p>
+        </div>
+
+        <div class="metric">
+          <h3>Growth Strategy</h3>
+          <p>Built around your niche, audience, competitors, offer, and long-term channel goals.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-head">
+        <h2>What Veylon does for your channel</h2>
+        <p>
+          This is not random keyword stuffing. Every optimization is built around
+          search intent, curiosity, viewer psychology, competitor research, and
+          what is already working in your niche.
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Title Optimization</h3>
+          <p>We rewrite your titles to make them more clickable, clear, and searchable without sounding cheap or spammy.</p>
+        </div>
+
+        <div class="card">
+          <h3>Keyword Research</h3>
+          <p>We find phrases your audience is already searching for and build each upload around real viewer intent.</p>
+        </div>
+
+        <div class="card">
+          <h3>Description SEO</h3>
+          <p>We structure descriptions with strong opening lines, keywords, links, calls-to-action, and clean formatting.</p>
+        </div>
+
+        <div class="card">
+          <h3>Thumbnail Direction</h3>
+          <p>We create thumbnail angles that improve curiosity, contrast, emotion, and click-through rate.</p>
+        </div>
+
+        <div class="card">
+          <h3>Competitor Research</h3>
+          <p>We study what top videos in your niche are doing so your content is not posted blindly.</p>
+        </div>
+
+        <div class="card">
+          <h3>Upload Strategy</h3>
+          <p>We help each video target the right audience, topic, hook, keyword, and viewer problem.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>The Veylon process</h2>
+        <p>Simple, clean, and built so every upload has a real strategy behind it.</p>
+      </div>
+
+      <div class="process">
+        <div class="step">
+          <span>01</span>
+          <h3>Channel Audit</h3>
+          <p>We review your current titles, thumbnails, descriptions, niche, and overall positioning.</p>
+        </div>
+
+        <div class="step">
+          <span>02</span>
+          <h3>Research</h3>
+          <p>We look at competitors, keywords, topic opportunities, search demand, and content gaps.</p>
+        </div>
+
+        <div class="step">
+          <span>03</span>
+          <h3>Optimization</h3>
+          <p>We rebuild your video packaging so each upload is more searchable and more clickable.</p>
+        </div>
+
+        <div class="step">
+          <span>04</span>
+          <h3>Execution</h3>
+          <p>You get titles, descriptions, tags, thumbnail direction, upload notes, and a clear plan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="offer">
+        <div>
+          <h2>Built for creators who want better uploads.</h2>
+          <p>
+            Veylon gives your videos the strategy they need before they go live.
+            Instead of guessing titles, descriptions, and thumbnails, every upload
+            is packaged to attract the right viewer and increase the chance of clicks.
+          </p>
+
+          <a href="#book" class="btn btn-primary">Start Your Audit</a>
+        </div>
+
+        <div class="list">
+          <div>Full YouTube SEO audit</div>
+          <div>Better titles and keywords</div>
+          <div>Stronger thumbnail concepts</div>
+          <div>Cleaner upload strategy</div>
+          <div>Built for creators and businesses</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="bottom-cta" id="book">
+    <div class="bottom-content">
+      <h2>Book a call now.</h2>
+
+      <p>
+        Whether you're a creator, business, coach, or personal brand, Veylon helps
+        you optimize every upload for more reach, stronger clicks, and long-term
+        YouTube growth.
+      </p>
+
+      <a href="mailto:veylonmedia@gmail.com" class="bottom-button">Book a Call Now</a>
+
+      <div class="contact">
+        Contact: <a href="mailto:veylonmedia@gmail.com">veylonmedia@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
